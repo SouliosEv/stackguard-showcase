@@ -25,6 +25,25 @@ every price it produced.
   audit log of each rule that was applied or skipped and why. The admin shows a
   live "why this price" preview while the merchant edits rules.
 
+## Screenshots
+
+**"Why this price" preview.** A sample cart run through the same engine as checkout,
+with a decision trace showing which rules applied and why the others were skipped.
+
+![Preview with decision trace](docs/screenshots/preview-trace.png)
+
+**Live checkout.** Stacked discounts scaled down by the margin guardrail, so each
+line is labelled as capped.
+
+<img src="docs/screenshots/checkout-capped.png" alt="Checkout with capped StackGuard discounts" width="460">
+
+**Admin.** Checkout activation, exclusive mode, the guardrail caps and the rule list
+(here with seven discount types).
+
+![Admin settings and guardrail](docs/screenshots/admin-settings.png)
+
+![Rules list](docs/screenshots/rules.png)
+
 ## Architecture
 
 ```
