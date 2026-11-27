@@ -1,0 +1,68 @@
+{
+  "payload": {
+    "export": "cart-lines-discounts-generate-run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/0",
+            "quantity": 1,
+            "cost": {
+              "amountPerQuantity": { "amount": "100.0" },
+              "compareAtAmountPerQuantity": null
+            },
+            "merchandise": {
+              "title": "Targeted Jacket",
+              "product": { "id": "gid://shopify/Product/1" }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/1",
+            "quantity": 1,
+            "cost": {
+              "amountPerQuantity": { "amount": "50.0" },
+              "compareAtAmountPerQuantity": null
+            },
+            "merchandise": {
+              "title": "Other Scarf",
+              "product": { "id": "gid://shopify/Product/2" }
+            }
+          }
+        ]
+      },
+      "shop": {
+        "metafield": {
+          "value": "{\"rules\":[{\"id\":\"r1\",\"name\":\"20% off jacket only\",\"priority\":1,\"scope\":\"line\",\"type\":\"percentage\",\"value\":20,\"filter\":{\"productIds\":[\"gid://shopify/Product/1\"]}}],\"guardrails\":{}}"
+        }
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "StackGuard: 20% off",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/0"
+                    }
+                  }
+                ],
+                "value": {
+                  "fixedAmount": {
+                    "amount": "20.00",
+                    "appliesToEachItem": false
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "ALL"
+          }
+        }
+      ]
+    }
+  }
+}

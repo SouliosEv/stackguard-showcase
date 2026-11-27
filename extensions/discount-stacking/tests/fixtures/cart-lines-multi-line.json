@@ -1,0 +1,72 @@
+{
+  "payload": {
+    "export": "cart-lines-discounts-generate-run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/0",
+            "quantity": 1,
+            "cost": {
+              "amountPerQuantity": { "amount": "100.0" },
+              "compareAtAmountPerQuantity": null
+            },
+            "merchandise": {
+              "title": "Item A",
+              "product": { "id": "gid://shopify/Product/1" }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/1",
+            "quantity": 1,
+            "cost": {
+              "amountPerQuantity": { "amount": "50.0" },
+              "compareAtAmountPerQuantity": null
+            },
+            "merchandise": {
+              "title": "Item B",
+              "product": { "id": "gid://shopify/Product/2" }
+            }
+          }
+        ]
+      },
+      "shop": {
+        "metafield": {
+          "value": "{\"rules\":[{\"id\":\"r1\",\"name\":\"20% off all\",\"priority\":1,\"scope\":\"line\",\"type\":\"percentage\",\"value\":20}],\"guardrails\":{}}"
+        }
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "StackGuard: 20% off",
+                "targets": [{ "cartLine": { "id": "gid://shopify/CartLine/0" } }],
+                "value": {
+                  "fixedAmount": {
+                    "amount": "20.00",
+                    "appliesToEachItem": false
+                  }
+                }
+              },
+              {
+                "message": "StackGuard: 20% off",
+                "targets": [{ "cartLine": { "id": "gid://shopify/CartLine/1" } }],
+                "value": {
+                  "fixedAmount": {
+                    "amount": "10.00",
+                    "appliesToEachItem": false
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "ALL"
+          }
+        }
+      ]
+    }
+  }
+}

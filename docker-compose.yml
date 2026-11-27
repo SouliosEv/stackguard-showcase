@@ -1,0 +1,24 @@
+# Local Postgres for development. The app uses Postgres everywhere now; in
+# production that's Neon, and locally it's this container.
+#
+#   Start:  docker compose up -d
+#   Stop:   docker compose down        (data persists in the named volume)
+#
+# Then point the app at it via .env:
+#   DATABASE_URL="postgresql://stackguard:stackguard@localhost:5432/stackguard"
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: stackguard-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: stackguard
+      POSTGRES_PASSWORD: stackguard
+      POSTGRES_DB: stackguard
+    ports:
+      - "5432:5432"
+    volumes:
+      - stackguard_pgdata:/var/lib/postgresql/data
+
+volumes:
+  stackguard_pgdata:

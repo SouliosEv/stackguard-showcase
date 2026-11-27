@@ -1,0 +1,34 @@
+query CartInput {
+  cart {
+    lines {
+      id
+      quantity
+      cost {
+        amountPerQuantity {
+          amount
+        }
+        compareAtAmountPerQuantity {
+          amount
+        }
+      }
+      merchandise {
+        ... on ProductVariant {
+          title
+          product {
+            id
+          }
+        }
+      }
+    }
+  }
+  shop {
+    metafield(namespace: "stackguard", key: "config") {
+      value
+    }
+  }
+  # Codes the buyer entered at checkout — Shopify only surfaces real, active,
+  # eligible codes here. Used to fire code-gated rules.
+  enteredDiscountCodes {
+    code
+  }
+}

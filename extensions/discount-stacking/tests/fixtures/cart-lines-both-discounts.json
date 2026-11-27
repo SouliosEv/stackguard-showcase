@@ -1,0 +1,56 @@
+{
+  "payload": {
+    "export": "cart-lines-discounts-generate-run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/0",
+            "quantity": 1,
+            "cost": {
+              "amountPerQuantity": { "amount": "100.0" },
+              "compareAtAmountPerQuantity": null
+            },
+            "merchandise": {
+              "title": "Test Product",
+              "product": { "id": "gid://shopify/Product/1" }
+            }
+          }
+        ]
+      },
+      "shop": {
+        "metafield": {
+          "value": "{\"rules\":[{\"id\":\"r1\",\"name\":\"10% off products\",\"priority\":1,\"scope\":\"line\",\"type\":\"percentage\",\"value\":10},{\"id\":\"r2\",\"name\":\"10% off order\",\"priority\":2,\"scope\":\"order\",\"type\":\"percentage\",\"value\":10}],\"guardrails\":{}}"
+        }
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "StackGuard: 19% off",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/0"
+                    }
+                  }
+                ],
+                "value": {
+                  "fixedAmount": {
+                    "amount": "19.00",
+                    "appliesToEachItem": false
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "ALL"
+          }
+        }
+      ]
+    }
+  }
+}

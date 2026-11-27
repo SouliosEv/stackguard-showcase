@@ -1,0 +1,21 @@
+{
+  "name": "@stackguard/core",
+  "version": "0.1.0",
+  "description": "Shared discount-stacking engine. Single source of truth for the Shopify checkout Function and the admin preview.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "payload": {
+    "export": "cart-lines-discounts-generate-run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/0",
+            "quantity": 1,
+            "cost": {
+              "amountPerQuantity": { "amount": "100.0" },
+              "compareAtAmountPerQuantity": null
+            },
+            "merchandise": {
+              "title": "Test Jacket",
+              "product": { "id": "gid://shopify/Product/1" }
+            }
+          }
+        ]
+      },
+      "shop": {
+        "metafield": {
+          "value": "{\"plan\":\"free\",\"rules\":[{\"id\":\"a\",\"name\":\"A\",\"priority\":1,\"scope\":\"line\",\"type\":\"percentage\",\"value\":10},{\"id\":\"b\",\"name\":\"B\",\"priority\":2,\"scope\":\"line\",\"type\":\"percentage\",\"value\":10},{\"id\":\"c\",\"name\":\"C\",\"priority\":3,\"scope\":\"line\",\"type\":\"percentage\",\"value\":10},{\"id\":\"d\",\"name\":\"D (4th rule, over the free limit)\",\"priority\":4,\"scope\":\"line\",\"type\":\"percentage\",\"value\":10}],\"guardrails\":{\"maxDiscountPercentPerItem\":5}}"
+        }
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "StackGuard: 27.1% off",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/0"
+                    }
+                  }
+                ],
+                "value": {
+                  "fixedAmount": {
+                    "amount": "27.10",
+                    "appliesToEachItem": false
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "ALL"
+          }
+        }
+      ]
+    }
+  }
+}
