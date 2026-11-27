@@ -27,6 +27,12 @@ every price it produced.
 
 ## Screenshots
 
+**The guardrail in action.** A stack of rules gives 44% off. The merchant sets a
+30% max total discount and saves. The preview, which uses the same engine as
+checkout, scales the discounts down to 30% and logs the cap in the decision trace.
+
+![Setting a 30% guardrail caps a 44% discount stack](docs/screenshots/guardrail-demo.gif)
+
 **"Why this price" preview.** A sample cart run through the same engine as checkout,
 with a decision trace showing which rules applied and why the others were skipped.
 
